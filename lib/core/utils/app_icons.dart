@@ -158,7 +158,7 @@ class AppIcons {
       _isIOS ? FluentIcons.home_24_filled : FluentIcons.home_24_filled;
 
   // Payment
-  static IconData get payment => FluentIcons.payment_32_regular;
+  static IconData get payments => FluentIcons.payment_32_regular;
 
   static IconData get paymentFilled => FluentIcons.payment_32_filled;
 

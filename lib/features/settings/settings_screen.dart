@@ -5,8 +5,8 @@ import 'package:child/core/utils/app_icons.dart';
 import 'package:child/core/theme/app_theme.dart';
 import 'package:child/core/utils/extensions.dart';
 import 'package:child/core/widgets/gradient_card.dart';
-import 'package:child/features/settings_new/bloc/settings_bloc.dart';
-import 'package:child/features/settings_new/data.dart';
+import 'package:child/features/settings/bloc/settings_bloc.dart';
+import 'package:child/features/settings/bloc/data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -274,7 +274,7 @@ class _SettingsView extends StatelessWidget {
                 children: [
                   Text(
                     '${DummyData.children.length} Children Linked',
-                    style: Theme.of(context).textTheme.titleSmall,
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 2),
                   Text(
@@ -328,36 +328,17 @@ class _SettingsView extends StatelessWidget {
             ),
             SettingsTile(
               icon: AppIcons.shield,
+              showDivider: false,
               title: 'Security & Authentication',
               subtitle: state.user.twoFactorEnabled
                   ? '2FA enabled · Biometric ${state.user.biometricEnabled ? "on" : "off"}'
                   : 'Password only · 2FA off',
-              onTap: () => context.push(AppRoutes.auth),
+              onTap: () => context.push(AppRoutes.securitySettings),
               iconColor: AppColors.emerald,
               iconBg: isDark
                   ? AppColors.emerald.withValues(alpha: 0.15)
                   : AppColors.emerald.withValues(alpha: 0.1),
               badge: state.user.twoFactorEnabled ? null : 1,
-            ),
-            SettingsTile(
-              icon: AppIcons.verified,
-              title: 'Verification Status',
-              subtitle:
-                  'Email ${state.user.isEmailVerified ? "✓" : "✗"} · Phone ${state.user.isPhoneVerified ? "✓" : "✗"}',
-              onTap: () => context.push(AppRoutes.personalInfo),
-              iconColor: state.user.isEmailVerified
-                  ? AppColors.info
-                  : AppColors.warning,
-              iconBg: isDark
-                  ? AppColors.info.withValues(alpha: 0.15)
-                  : AppColors.info.withValues(alpha: 0.1),
-              trailing: StatusPill(
-                label: state.user.isEmailVerified ? 'Verified' : 'Pending',
-                color: state.user.isEmailVerified
-                    ? AppColors.success
-                    : AppColors.warning,
-              ),
-              showDivider: false,
             ),
           ],
         ),
@@ -375,72 +356,6 @@ class _SettingsView extends StatelessWidget {
         const SectionHeader(title: 'School'),
         SectionCard(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-              child: Row(
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [AppColors.primary, AppColors.secondary],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      school.logoInitials,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w900,
-                        fontSize: 14,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          school.name,
-                          style: Theme.of(context).textTheme.titleSmall,
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          '${school.city} · ${school.type}',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ],
-                    ),
-                  ),
-                  Row(
-                    children: [
-                      const Icon(
-                        AppIcons.star,
-                        size: 14,
-                        color: AppColors.amber,
-                      ),
-                      const SizedBox(width: 3),
-                      Text(
-                        school.rating.toStringAsFixed(1),
-                        style: Theme.of(context).textTheme.labelMedium
-                            ?.copyWith(color: AppColors.amber),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            Divider(
-              indent: 16,
-              endIndent: 16,
-              height: 1,
-              color: isDark ? AppColors.borderDark : AppColors.borderLight,
-            ),
             SettingsTile(
               icon: AppIcons.schoolOutline,
               title: 'School Profile',
@@ -504,8 +419,8 @@ class _SettingsView extends StatelessWidget {
         SectionCard(
           children: [
             SettingsTile(
-              icon: AppIcons.transaction,
-              title: 'All Transactions',
+              icon: AppIcons.receipt,
+              title: 'Invoices & Receipts',
               subtitle:
                   '${DummyData.transactions.length} records · ₦${fmt.format(totalSpent)} total spent',
               onTap: () => context.push(AppRoutes.transactions),
@@ -525,6 +440,7 @@ class _SettingsView extends StatelessWidget {
                   : AppColors.amber.withValues(alpha: 0.1),
             ),
             SettingsTile(
+              showDivider: false,
               icon: AppIcons.card,
               title: 'Payment Methods',
               subtitle: 'Cards, bank accounts, USSD',
@@ -533,17 +449,6 @@ class _SettingsView extends StatelessWidget {
               iconBg: isDark
                   ? AppColors.indigo.withValues(alpha: 0.15)
                   : AppColors.indigo.withValues(alpha: 0.1),
-            ),
-            SettingsTile(
-              icon: AppIcons.receipt,
-              title: 'Invoices & Receipts',
-              subtitle: 'Download payment receipts',
-              onTap: () => context.push(AppRoutes.transactions),
-              iconColor: AppColors.rose,
-              iconBg: isDark
-                  ? AppColors.rose.withValues(alpha: 0.15)
-                  : AppColors.rose.withValues(alpha: 0.1),
-              showDivider: false,
             ),
           ],
         ),
@@ -661,13 +566,13 @@ class _SettingsView extends StatelessWidget {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(56, 0, 16, 0),
+          padding: const EdgeInsets.fromLTRB(64, 2, 14, 2),
           child: Row(
             children: [
               Expanded(
                 child: Text(
                   label,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: isDark
                         ? AppColors.textSecDark
                         : AppColors.textSecLight,
@@ -682,14 +587,14 @@ class _SettingsView extends StatelessWidget {
             ],
           ),
         ),
-        if (!isLast)
-          Divider(
-            indent: 56,
-            height: 1,
-            color: isDark
-                ? AppColors.borderDark.withValues(alpha: 0.4)
-                : AppColors.borderLight,
-          ),
+        // if (!isLast)
+        //   Divider(
+        //     indent: 56,
+        //     height: 1,
+        //     color: isDark
+        //         ? AppColors.borderDark.withValues(alpha: 0.4)
+        //         : AppColors.borderLight,
+        //   ),
       ],
     );
   }
@@ -802,7 +707,7 @@ class _SettingsView extends StatelessWidget {
               icon: AppIcons.help,
               title: 'Help & FAQ',
               subtitle: 'Browse common questions',
-              onTap: () => context.push(AppRoutes.help),
+              onTap: () => context.push(AppRoutes.helpAndFaqs),
             ),
             SettingsTile(
               icon: AppIcons.feedback,

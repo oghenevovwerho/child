@@ -1,14 +1,14 @@
 import 'package:child/core/theme/app_theme.dart';
 import 'package:child/core/utils/app_icons.dart';
 import 'package:child/core/widgets/gradient_card.dart';
-import 'package:child/features/security/auth_bloc.dart';
+import 'package:child/features/settings/security/security_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-class AuthScreen extends StatelessWidget {
-  const AuthScreen({super.key});
+class SecuritySettingScreen extends StatelessWidget {
+  const SecuritySettingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +84,6 @@ class _AuthViewState extends State<_AuthView> {
         body: BlocBuilder<AuthBloc, AuthState>(
           builder: (context, state) {
             return SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(vertical: 8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -92,7 +91,6 @@ class _AuthViewState extends State<_AuthView> {
                   _buildLoginMethodsSection(context, state, isDark),
                   _buildPasswordSection(context, state, isDark),
                   _buildSessionSection(context, state, isDark),
-                  const SizedBox(height: 32),
                 ],
               ),
             );
@@ -115,7 +113,7 @@ class _AuthViewState extends State<_AuthView> {
         : AppColors.error;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
       child: GradientCard(
         gradient: LinearGradient(
           colors: [color.withValues(alpha: 0.8), color.withValues(alpha: 0.5)],
@@ -302,7 +300,7 @@ class _AuthViewState extends State<_AuthView> {
       children: [
         const SectionHeader(title: 'Password'),
         Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           decoration: BoxDecoration(
             color: isDark ? AppColors.cardDark : AppColors.cardLight,
             borderRadius: BorderRadius.circular(16),

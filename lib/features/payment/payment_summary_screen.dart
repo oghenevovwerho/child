@@ -1,10 +1,12 @@
 import 'package:child/core/theme/app_theme.dart';
 import 'package:child/core/utils/app_icons.dart';
 import 'package:child/core/utils/extensions.dart';
+import 'package:child/core/widgets/generic_bar.dart';
 import 'package:child/features/payment/fee_item_bloc.dart';
 import 'package:child/features/payment/payment_models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 class PaymentSummaryScreen extends StatefulWidget {
@@ -24,10 +26,10 @@ class PaymentSummaryScreen extends StatefulWidget {
 class _PaymentSummaryScreenState extends State<PaymentSummaryScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _ctrl;
-  late Animation<double> _fade;
-  late Animation<Offset> _slide;
   bool _headerExpanded = true;
   final ScrollController _scroll = ScrollController();
+  late final ScrollController _scrollController;
+  bool _isScrolled = false;
 
   @override
   void initState() {
@@ -36,11 +38,6 @@ class _PaymentSummaryScreenState extends State<PaymentSummaryScreen>
       vsync: this,
       duration: const Duration(milliseconds: 600),
     );
-    _fade = CurvedAnimation(parent: _ctrl, curve: Curves.easeOut);
-    _slide = Tween<Offset>(
-      begin: const Offset(0, 0.04),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOutCubic));
     _ctrl.forward();
 
     _scroll.addListener(() {
@@ -49,12 +46,18 @@ class _PaymentSummaryScreenState extends State<PaymentSummaryScreen>
         setState(() => _headerExpanded = shouldExpand);
       }
     });
+    _scrollController = ScrollController()
+      ..addListener(() {
+        final scrolled = _scrollController.offset > 60;
+        if (scrolled != _isScrolled) setState(() => _isScrolled = scrolled);
+      });
   }
 
   @override
   void dispose() {
     _ctrl.dispose();
     _scroll.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -64,64 +67,73 @@ class _PaymentSummaryScreenState extends State<PaymentSummaryScreen>
 
     return Scaffold(
       backgroundColor: isDark ? AppColors.darkBg : const Color(0xFFF0EDFF),
-      appBar: AppBar(
-        elevation: 24,
-        title: Text("Pending fees", style: context.textTheme.headlineLarge),
-      ),
-      body: FadeTransition(
-        opacity: _fade,
-        child: SlideTransition(
-          position: _slide,
-          child: ListView.separated(
-            itemCount: sampleFees.length,
-            separatorBuilder: (context, index) {
-              return Divider(
-                color: Colors.black45,
-                height: 0.1,
-                thickness: 0.0,
-              );
-            },
-            controller: _scroll,
-            itemBuilder: (context, index) {
-              final item = sampleFees[index];
-              return GestureDetector(
-                onTap: () {
-                  context.read<FeeItemBloc>().add(SelectFeeItem(feeItem: item));
-                  showModalBottomSheet(
-                    isScrollControlled: true,
-                    sheetAnimationStyle: AnimationStyle(
-                      duration: Duration(milliseconds: 500),
-                    ),
-                    constraints: BoxConstraints(maxHeight: 450),
-                    enableDrag: true,
-                    showDragHandle: true,
-                    context: context,
-                    builder: (context) {
-                      return Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: FeeItemTile(),
-                          ),
-                          _CostBreakDown(item: item),
-                          Spacer(),
-                          _PaymentNotes(isDark: isDark),
-                          SizedBox(height: 4),
-                          _BottomPayBar(
-                            item: item,
-                            isDark: isDark,
-                            onProceed: widget.onProceed,
-                          ),
-                        ],
-                      );
-                    },
-                  );
-                },
-                child: FeeInvoiceCard(feeItem: item),
-              );
-            },
+      body: CustomScrollView(
+        physics: const BouncingScrollPhysics(),
+        controller: _scrollController,
+        slivers: [
+          GenericExpandableBar(
+            context: context,
+            scrolled: _isScrolled,
+            expandedContent: _ExpandedBarContent(
+              isDark: isDark,
+              overdueCount: 3,
+            ),
+            collapsedTitle: Text(
+              'Pending fees',
+              style: GoogleFonts.winkySans(
+                fontSize: 28,
+                fontWeight: FontWeight.w700,
+                color: isDark ? Colors.white : AppColors.bgDark,
+              ),
+            ),
           ),
-        ),
+          SliverToBoxAdapter(child: StatsBanner()),
+          SliverList(
+            delegate: SliverChildBuilderDelegate(
+              childCount: sampleFees.length,
+              (context, index) {
+                final item = sampleFees[index];
+                return GestureDetector(
+                  onTap: () {
+                    context.read<FeeItemBloc>().add(
+                      SelectFeeItem(feeItem: item),
+                    );
+                    showModalBottomSheet(
+                      isScrollControlled: true,
+                      sheetAnimationStyle: AnimationStyle(
+                        duration: Duration(milliseconds: 500),
+                      ),
+                      constraints: BoxConstraints(maxHeight: 450),
+                      enableDrag: true,
+                      showDragHandle: true,
+                      context: context,
+                      builder: (context) {
+                        return Column(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: FeeItemTile(),
+                            ),
+                            _CostBreakDown(item: item),
+                            Spacer(),
+                            _PaymentNotes(isDark: isDark),
+                            SizedBox(height: 4),
+                            _BottomPayBar(
+                              item: item,
+                              isDark: isDark,
+                              onProceed: widget.onProceed,
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
+                  child: FeeInvoiceCard(feeItem: item),
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -243,128 +255,6 @@ class FeeItemTile extends StatelessWidget {
     );
   }
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-// class _TotalsSummary extends StatelessWidget {
-//   final int selectedTotal;
-//   final bool isDark;
-//   final int itemCount;
-//
-//   const _TotalsSummary({
-//     required this.selectedTotal,
-//     required this.isDark,
-//     required this.itemCount,
-//   });
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     final allTotal = order.lineItems.fold(0, (s, i) => s + i.amountKobo);
-//     final paidTotal = order.lineItems
-//         .where((i) => i.isPaid)
-//         .fold(0, (s, i) => s + i.amountKobo);
-//     final outstanding = allTotal - paidTotal;
-//
-//     return Container(
-//       padding: const EdgeInsets.all(14),
-//       decoration: BoxDecoration(
-//         color: isDark ? AppColors.darkCard : Colors.white,
-//         borderRadius: BorderRadius.circular(16),
-//         border: Border.all(
-//           color: isDark ? AppColors.darkBorder : const Color(0xFFE8E4FF),
-//         ),
-//       ),
-//       child: Column(
-//         children: [
-//           _row(context, 'Total Fees', order.formatAmount(allTotal)),
-//           if (paidTotal > 0) ...[
-//             const SizedBox(height: 7),
-//             _row(
-//               context,
-//               'Already Paid',
-//               '− ${order.formatAmount(paidTotal)}',
-//               valueColor: AppColors.success,
-//             ),
-//           ],
-//           const SizedBox(height: 7),
-//           _row(
-//             context,
-//             'Outstanding',
-//             order.formatAmount(outstanding),
-//             valueColor: AppColors.error,
-//           ),
-//           Padding(
-//             padding: const EdgeInsets.symmetric(vertical: 10),
-//             child: Divider(
-//               height: 1,
-//               color: isDark ? AppColors.darkBorder : const Color(0xFFEEEBFF),
-//             ),
-//           ),
-//           Row(
-//             children: [
-//               Expanded(
-//                 child: Column(
-//                   crossAxisAlignment: CrossAxisAlignment.start,
-//                   children: [
-//                     Text(
-//                       'Paying for',
-//                       style: Theme.of(context).textTheme.labelMedium?.copyWith(
-//                         color: isDark
-//                             ? AppColors.textSecDark
-//                             : AppColors.textSecLight,
-//                       ),
-//                     ),
-//                     Text(
-//                       "$itemCount of ${order.lineItems.length} ${order.lineItems.length == 1 ? 'item' : 'items'}",
-//                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-//                         color: isDark
-//                             ? AppColors.textSecDark
-//                             : AppColors.textSecLight,
-//                       ),
-//                     ),
-//                   ],
-//                 ),
-//               ),
-//               ShaderMask(
-//                 shaderCallback: (b) => const LinearGradient(
-//                   colors: [AppColors.primary, AppColors.secondary],
-//                 ).createShader(b),
-//                 child: Text(
-//                   order.formatAmount(selectedTotal),
-//                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-//                     color: Colors.white,
-//                     fontWeight: FontWeight.w800,
-//                   ),
-//                 ),
-//               ),
-//             ],
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-//
-//   Widget _row(
-//     BuildContext ctx,
-//     String label,
-//     String value, {
-//     Color? valueColor,
-//   }) => Row(
-//     crossAxisAlignment: .center,
-//     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//     children: [
-//       Text(
-//         label,
-//         style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
-//           color: ctx.dark ? AppColors.textSecDark : AppColors.textSecLight,
-//         ),
-//       ),
-//       Text(
-//         value,
-//         style: Theme.of(ctx).textTheme.titleMedium?.copyWith(color: valueColor),
-//       ),
-//     ],
-//   );
-// }
 
 class _CostBreakDown extends StatelessWidget {
   final FeeLineItem item;
@@ -582,7 +472,10 @@ class FeeInvoiceCard extends StatelessWidget {
       builder: (context, stateItem) {
         final item = feeItem ?? stateItem;
         return Container(
+          padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          margin: EdgeInsets.symmetric(vertical: 3.5, horizontal: 8),
           decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
             color: Colors.white,
             boxShadow: [
               BoxShadow(
@@ -592,198 +485,494 @@ class FeeInvoiceCard extends StatelessWidget {
               ),
             ],
           ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Top row
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            item.category.label,
-                            style: context.textTheme.headlineMedium,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Top row
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          item.category.label,
+                          style: context.textTheme.headlineMedium,
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          item.description,
+                          style: context.textTheme.titleMedium?.copyWith(
+                            color: Colors.black.withAlpha(180),
                           ),
-                          const SizedBox(height: 2),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Builder(
+                    builder: (context) {
+                      if (DateUtils.isSameDay(
+                        DateFormat("MMMM dd, yyyy").parse(item.dueDate),
+                        DateTime.now(),
+                      )) {
+                        return Container(
+                          padding: const EdgeInsets.only(
+                            left: 5,
+                            right: 5,
+                            bottom: 2.5,
+                            top: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: item.category.color.withAlpha(80),
+                              width: 0.75,
+                            ),
+                            color: item.category.color.withAlpha(50),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            "Due today",
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: item.category.color.withAlpha(250),
+                            ),
+                          ),
+                        );
+                      } else {
+                        if (DateFormat(
+                          "MMMM dd, yyyy",
+                        ).parse(item.dueDate).isBefore(DateTime.now())) {
+                          return Container(
+                            padding: const EdgeInsets.only(
+                              left: 5,
+                              right: 5,
+                              bottom: 2.5,
+                              top: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: AppColors.error.withAlpha(80),
+                                width: 0.75,
+                              ),
+                              color: AppColors.error.withAlpha(50),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              "overdue",
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.error.withAlpha(250),
+                              ),
+                            ),
+                          );
+                        }
+                        return SizedBox();
+                      }
+                    },
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 10),
+
+              // Child info
+              Row(
+                children: [
+                  Icon(
+                    item.category.icon,
+                    size: 18,
+                    color: item.category.color,
+                  ),
+                  const SizedBox(width: 4),
+                  Text(
+                    'Tobore Humble · Basic 3',
+                    style: const TextStyle(fontSize: 13),
+                  ),
+                  const Spacer(),
+                  Text(
+                    "1st Term, 2024/2025",
+                    style: const TextStyle(fontSize: 13),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 16),
+
+              // Amount row
+              Row(
+                children: [
+                  Column(
+                    crossAxisAlignment: .start,
+                    children: [
+                      Text(
+                        "from ${item.createdAt}",
+                        style: TextStyle(
+                          color: item.category.color.withAlpha(220),
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          Container(
+                            width: 1.85,
+                            height: 14,
+                            decoration: BoxDecoration(
+                              color: item.category.color.withAlpha(170),
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                          ),
+                          SizedBox(width: 4),
                           Text(
-                            item.description,
-                            style: context.textTheme.titleMedium?.copyWith(
+                            "Due at ${item.dueDate}",
+                            style: TextStyle(
                               color: Colors.black.withAlpha(180),
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ],
                       ),
-                    ),
-                    const SizedBox(width: 8),
-                    if (DateFormat(
-                      "MMMM dd, yyyy",
-                    ).parse(item.dueDate).isBefore(DateTime.now()))
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 7,
-                          vertical: 2.5,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.error.withAlpha(80),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Text(
-                          "Due",
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.error.withAlpha(250),
-                          ),
+                    ],
+                  ),
+                  const Spacer(),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text('Amount', style: const TextStyle(fontSize: 12)),
+                      Text(
+                        item.formattedAmount,
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.black.withAlpha(200),
                         ),
                       ),
-                  ],
-                ),
-
-                const SizedBox(height: 10),
-
-                // Child info
-                Row(
-                  children: [
-                    Icon(item.category.icon, size: 18),
-                    const SizedBox(width: 4),
-                    Text(
-                      'Tobore Humble · Basic 3',
-                      style: const TextStyle(fontSize: 13),
-                    ),
-                    const Spacer(),
-                    Text(
-                      "1st Term, 2024/2025",
-                      style: const TextStyle(fontSize: 13),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 16),
-
-                // Amount row
-                Row(
-                  children: [
-                    Column(
-                      crossAxisAlignment: .start,
-                      children: [
-                        Text(
-                          "from ${item.createdAt}",
-                          style: TextStyle(
-                            color: AppColors.primary.withAlpha(180),
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        Row(
-                          children: [
-                            Container(
-                              width: 1.85,
-                              height: 14,
-                              decoration: BoxDecoration(
-                                color: AppColors.error.withAlpha(160),
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                            ),
-                            SizedBox(width: 4),
-                            Text(
-                              "Due at ${item.dueDate}",
-                              style: TextStyle(
-                                color: Colors.black54,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    const Spacer(),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(
-                          'Amount',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            // color: FeeTheme.textMuted,
-                          ),
-                        ),
-                        Text(
-                          item.formattedAmount,
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w800,
-                            color: Colors.black.withAlpha(200),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-
-                // Progress bar
-                // if (!invoice.isFullyPaid) ...[
-                //   const SizedBox(height: 10),
-                //   ClipRRect(
-                //     borderRadius: BorderRadius.circular(4),
-                //     child: LinearProgressIndicator(
-                //       value: invoice.progressPercent,
-                //       backgroundColor: FeeTheme.divider,
-                //       valueColor: AlwaysStoppedAnimation<Color>(
-                //         invoice.status == FeeStatus.overdue
-                //             ? FeeTheme.error
-                //             : FeeTheme.primary,
-                //       ),
-                //       minHeight: 5,
-                //     ),
-                //   ),
-                //   const SizedBox(height: 4),
-                //   Text(
-                //     '${(invoice.progressPercent * 100).toStringAsFixed(0)}% paid',
-                //     style: const TextStyle(
-                //       fontSize: 11,
-                //       color: FeeTheme.textMuted,
-                //     ),
-                //   ),
-                // ],
-
-                // if (canPay) ...[
-                //   const SizedBox(height: 14),
-                //   SizedBox(
-                //     width: double.infinity,
-                //     child: FilledButton(
-                //       onPressed: onPay,
-                //       style: FilledButton.styleFrom(
-                //         backgroundColor: invoice.status == FeeStatus.overdue
-                //             ? FeeTheme.error
-                //             : FeeTheme.primary,
-                //         padding: const EdgeInsets.symmetric(vertical: 12),
-                //         shape: RoundedRectangleBorder(
-                //           borderRadius: BorderRadius.circular(10),
-                //         ),
-                //       ),
-                //       child: Text(
-                //         invoice.status == FeeStatus.overdue
-                //             ? 'Pay Now (Overdue)'
-                //             : invoice.status == FeeStatus.partiallyPaid
-                //             ? 'Continue Payment'
-                //             : 'Pay Fee',
-                //         style: const TextStyle(
-                //           fontWeight: FontWeight.w600,
-                //           fontSize: 14,
-                //         ),
-                //       ),
-                //     ),
-                //   ),
-                // ],
-              ],
-            ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
           ),
         );
       },
     );
   }
+}
+
+class _ExpandedBarContent extends StatelessWidget {
+  final bool isDark;
+  final int overdueCount;
+
+  const _ExpandedBarContent({required this.isDark, required this.overdueCount});
+
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [AppColors.primary, AppColors.secondary],
+                ),
+                borderRadius: BorderRadius.circular(11),
+              ),
+              child: Text(
+                '3rd Term  |  2026',
+                style: tt.labelLarge?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Text(
+          'Pending fees',
+          style: GoogleFonts.winkySans(
+            fontSize: 28,
+            fontWeight: FontWeight.w800,
+            color: isDark ? Colors.white : AppColors.bgDark,
+            height: 1.1,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          "All the fees to pay for Tobore",
+          style: tt.bodySmall?.copyWith(
+            color: isDark ? AppColors.textSecDark : AppColors.textSecLight,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class Data {
+  int totalPoints, todayCount, overdueCount, doneCount;
+
+  Data({
+    required this.todayCount,
+    required this.totalPoints,
+    required this.overdueCount,
+    required this.doneCount,
+  });
+}
+
+class StatsBanner extends StatelessWidget {
+  const StatsBanner({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(8, 12, 8, 12),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [AppColors.primary, AppColors.secondary],
+        ),
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withValues(alpha: 0.35),
+            blurRadius: 20,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Stack(
+        children: [
+          // Decorative circles
+          Positioned(
+            right: -20,
+            top: -20,
+            child: Container(
+              width: 110,
+              height: 110,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white.withValues(alpha: 0.07),
+              ),
+            ),
+          ),
+          Positioned(
+            right: 50,
+            bottom: -30,
+            child: Container(
+              width: 80,
+              height: 80,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white.withValues(alpha: 0.05),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Top row: title + points pill
+                Row(
+                  children: [
+                    Text(
+                      'Fees Statistics',
+                      style: tt.headlineLarge?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const Spacer(),
+                    _PointsPill(),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                // Four stat tiles
+                Row(
+                  mainAxisAlignment: .spaceBetween,
+                  mainAxisSize: .max,
+                  children: [
+                    _StatTile(
+                      value: '$dueTodayCount',
+                      label: 'Today',
+                      icon: AppIcons.today,
+                      iconColor: Colors.amber,
+                    ),
+                    _VDivider(),
+                    _StatTile(
+                      value: '$overdueCount',
+                      label: 'Overdue',
+                      icon: AppIcons.warning,
+                      iconColor: AppColors.error,
+                    ),
+                    _VDivider(),
+                    _StatTile(
+                      value:
+                          '${sampleFees.length - (overdueCount + dueTodayCount)}',
+                      label: 'Coming up',
+                      icon: AppIcons.receipt2,
+                      iconColor: AppColors.amber,
+                    ),
+                    _VDivider(),
+                    _StatTile(
+                      value: '$categoryCount',
+                      label: 'Groups',
+                      icon: AppIcons.receipt2,
+                      iconColor: AppColors.amber,
+                    ),
+                    _VDivider(),
+                    _StatTile(
+                      value: "${sampleFees.length}",
+                      label: 'Total',
+                      icon: AppIcons.listAlt,
+                      iconColor: Colors.white,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+int get dueTodayCount {
+  return sampleFees.fold(0, (initial, item) {
+    return DateUtils.isSameDay(
+          DateFormat("MMMM dd, yyyy").parse(item.dueDate),
+          DateTime.now(),
+        )
+        ? initial + 1
+        : initial;
+  });
+}
+
+num get totalAmount {
+  return sampleFees.fold(0, (initial, item) {
+    return initial + item.amount;
+  });
+}
+
+int get overdueCount {
+  return sampleFees.fold(0, (initial, item) {
+    if (DateUtils.isSameDay(
+      DateFormat("MMMM dd, yyyy").parse(item.dueDate),
+      DateTime.now(),
+    )) {
+      //if is same day don't count it as overdue
+      return initial;
+    }
+    final overdue = DateFormat(
+      "MMMM dd, yyyy",
+    ).parse(item.dueDate).isBefore(DateTime.now());
+    if (overdue) {
+      return initial + 1;
+    }
+    return initial;
+  });
+}
+
+int get categoryCount {
+  final Set<FeeCategory> foundCategories = {};
+  for (final item in sampleFees) {
+    if (foundCategories.contains(item.category)) {
+      continue;
+    }
+    foundCategories.add(item.category);
+  }
+  return foundCategories.length;
+}
+
+class _PointsPill extends StatelessWidget {
+  const _PointsPill();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.18),
+        borderRadius: BorderRadius.circular(13),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.3),
+          width: 1,
+        ),
+      ),
+      child: Text(
+        'Total \u20A6${NumberFormat.decimalPattern("en_US").format(totalAmount)}',
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+          color: Colors.white,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+}
+
+class _StatTile extends StatelessWidget {
+  final String value;
+  final String label;
+  final IconData icon;
+  final Color iconColor;
+
+  const _StatTile({
+    required this.value,
+    required this.label,
+    required this.icon,
+    required this.iconColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tt = Theme.of(context).textTheme;
+    return Column(
+      children: [
+        Row(
+          crossAxisAlignment: .center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, color: iconColor, size: 20),
+            const SizedBox(width: 4),
+            Text(
+              value,
+              style: tt.headlineLarge?.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          style: tt.labelLarge?.copyWith(
+            color: Colors.white.withValues(alpha: 0.8),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _VDivider extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 1,
+    height: 30,
+    color: Colors.white.withValues(alpha: 0.2),
+  );
 }

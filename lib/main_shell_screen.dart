@@ -1,6 +1,8 @@
 import 'package:child/app_router.dart';
 import 'package:child/core/theme/app_theme.dart';
 import 'package:child/core/utils/app_icons.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -100,15 +102,15 @@ class MainShellScreen extends StatelessWidget {
                   onTap: () => _onTap(context, 4),
                 ),
                 _NavItem(
-                  icon: AppIcons.payment,
+                  icon: AppIcons.payments,
                   activeIcon: AppIcons.paymentFilled,
-                  label: 'Payment',
+                  label: 'Payments',
                   isActive: current == 5,
                   onTap: () => _onTap(context, 5),
                 ),
                 _NavItem(
-                  icon: AppIcons.settingsOut,
-                  activeIcon: AppIcons.settingsFilled,
+                  icon: FluentIcons.apps_settings_20_regular,
+                  activeIcon: FluentIcons.apps_settings_20_filled,
                   label: 'Settings',
                   isActive: current == 6,
                   onTap: () => _onTap(context, 6),
@@ -153,7 +155,7 @@ class _NavItem extends StatelessWidget {
             color: isActive
                 ? AppColors.primary.withValues(alpha: 0.1)
                 : Colors.transparent,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(10),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,

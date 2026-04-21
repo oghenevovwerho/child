@@ -74,7 +74,7 @@ extension FeeCategoryX on FeeCategory {
       case FeeCategory.lab:
         return const Color(0xFF0F766E);
       case FeeCategory.exam:
-        return const Color(0xFFDC2626);
+        return const Color(0xAAAB26AE);
       case FeeCategory.pta:
         return const Color(0xFFF97316);
       case FeeCategory.bus:
@@ -244,26 +244,32 @@ String _sym(String c) {
   }
 }
 
+final formatDate = DateFormat("MMMM dd, yyyy").format;
+
 List<FeeLineItem> sampleFees = [
   FeeLineItem(
     id: 'FEE-001',
     category: FeeCategory.tuition,
-    createdAt: "01 Feb 2025",
+    createdAt: DateFormat("MMMM dd, yyyy").format(DateTime.now()),
     description: 'Tuition Fee — 2nd Term',
     amount: 200,
-    dueDate: DateFormat(
-      "MMMM dd, yyyy",
-    ).format(DateTime.now().subtract(Duration(days: 7))),
+    dueDate: DateFormat("MMMM dd, yyyy").format(DateTime.now()),
+  ),
+  FeeLineItem(
+    id: 'FEE-019',
+    category: FeeCategory.exam,
+    createdAt: "02 Feb 2025",
+    description: '1st Term unpaid exam fee',
+    amount: 500,
+    dueDate: formatDate(DateTime.now().subtract(Duration(days: 3))),
   ),
   FeeLineItem(
     id: 'FEE-002',
     category: FeeCategory.exam,
-    createdAt: "01 Feb 2025",
+    createdAt: DateFormat("MMMM dd, yyyy").format(DateTime.now()),
     description: 'Mid-Term Assessment Fee',
     amount: 1200,
-    dueDate: DateFormat(
-      "MMMM dd, yyyy",
-    ).format(DateTime.now().add(Duration(days: 50))),
+    dueDate: DateFormat("MMMM dd, yyyy").format(DateTime.now()),
   ),
   FeeLineItem(
     id: 'FEE-003',
@@ -271,19 +277,15 @@ List<FeeLineItem> sampleFees = [
     createdAt: "01 Feb 2025",
     description: 'PTA Development Levy',
     amount: 1300,
-    dueDate: DateFormat(
-      "MMMM dd, yyyy",
-    ).format(DateTime.now().subtract(Duration(days: 4))),
+    dueDate: formatDate(DateTime.now().subtract(Duration(days: 4))),
   ),
   FeeLineItem(
     id: 'FEE-004',
     category: FeeCategory.sports,
-    createdAt: "01 Feb 2025",
+    createdAt: DateFormat("MMMM dd, yyyy").format(DateTime.now()),
     description: 'Sports & Extra-Curricular',
     amount: 300,
-    dueDate: DateFormat(
-      "MMMM dd, yyyy",
-    ).format(DateTime.now().add(Duration(days: 5))),
+    dueDate: formatDate(DateTime.now().add(Duration(days: 5))),
   ),
   FeeLineItem(
     id: 'FEE-005',
@@ -291,9 +293,7 @@ List<FeeLineItem> sampleFees = [
     createdAt: "01 Feb 2025",
     description: 'ICT & Technology Levy',
     amount: 200,
-    dueDate: DateFormat(
-      "MMMM dd, yyyy",
-    ).format(DateTime.now().subtract(Duration(days: 3))),
+    dueDate: formatDate(DateTime.now().subtract(Duration(days: 3))),
   ),
   FeeLineItem(
     id: 'FEE-006',
@@ -301,9 +301,7 @@ List<FeeLineItem> sampleFees = [
     createdAt: "01 Feb 2025",
     description: 'Library & Resource Fee',
     amount: 34000,
-    dueDate: DateFormat(
-      "MMMM dd, yyyy",
-    ).format(DateTime.now().add(Duration(days: 3))),
+    dueDate: formatDate(DateTime.now().add(Duration(days: 3))),
   ),
 ];
 

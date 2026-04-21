@@ -63,6 +63,7 @@ class AppColors {
   static const Color bgDark = Color(0xFF0C0C1A);
   static const Color surfaceDark = Color(0xFF12121F);
   static const Color cardDark = Color(0xFF1A1A2E);
+  static const cardDark2 = Color(0xFF1A1A38);
   static const Color card2Dark = Color(0xFF1F1F35);
   static const Color borderDark = Color(0xFF2A2A45);
   static const Color textPrimDark = Color(0xFFEEEEFF);

@@ -2,7 +2,7 @@ import 'package:child/app_router.dart';
 import 'package:child/core/theme/app_theme.dart';
 import 'package:child/core/utils/app_icons.dart';
 import 'package:child/core/utils/app_models.dart';
-import 'package:child/core/widgets/skeletons.dart';
+import 'package:child/core/widgets/loading.dart';
 import 'package:child/features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import 'package:child/features/dashboard/presentation/widgets/assignment_card.dart';
 import 'package:child/features/dashboard/presentation/widgets/greeting_header.dart';
@@ -32,6 +32,9 @@ class _DashboardView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<DashboardBloc, DashboardState>(
       builder: (context, state) {
+        if (state is DashboardLoading) {
+          return LoadingView(comment: "loading dashboard");
+        }
         return Scaffold(
           body: RefreshIndicator(
             color: AppColors.primary,
@@ -41,12 +44,10 @@ class _DashboardView extends StatelessWidget {
             },
             child: CustomScrollView(
               slivers: [
-                _buildAppBar(context, state),
-                if (state is DashboardLoading)
-                  const SliverFillRemaining(child: DashboardSkeleton())
-                else if (state is DashboardSuccess)
-                  _buildBody(context, state)
-                else
+                if (state is DashboardSuccess) ...[
+                  _buildAppBar(context, state),
+                  _buildBody(context, state),
+                ] else
                   const SliverToBoxAdapter(child: SizedBox.shrink()),
               ],
             ),

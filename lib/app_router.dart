@@ -1,15 +1,22 @@
 import 'package:child/features/auth/presentation/screens/login_screen.dart';
 import 'package:child/features/auth/presentation/screens/splash_screen.dart';
 import 'package:child/features/dashboard/presentation/screens/dashboard_screen.dart';
-import 'package:child/features/security/auth_screen.dart';
-import 'package:child/features/settings_new/presentation/screens/faq.dart';
+import 'package:child/features/settings/calendar/academic_calendar_screen.dart';
+import 'package:child/features/settings/help/faq.dart';
 import 'package:child/features/grades/grades_screen.dart';
 import 'package:child/features/notifications/presentation/screens/notifications_screen.dart';
 import 'package:child/features/payment/payment_bloc.dart';
 import 'package:child/features/payment/payment_entry.dart';
 import 'package:child/features/payment/payment_models.dart';
 import 'package:child/features/schedule/presentation/screens/schedule_screen.dart';
-import 'package:child/features/settings_new/presentation/screens/settings_screen.dart';
+import 'package:child/features/settings/personal_info/peorsonal_info_screen.dart';
+import 'package:child/features/settings/privacy/privacy_screen.dart';
+import 'package:child/features/settings/school/school_children_screen.dart';
+import 'package:child/features/settings/school/school_detail_screen.dart';
+import 'package:child/features/settings/settings_screen.dart';
+import 'package:child/features/settings/security/security_screen.dart';
+import 'package:child/features/settings/transactions/transactions_screen.dart';
+import 'package:child/features/settings/wallet/wallet_screen.dart';
 import 'package:child/features/subjects/subjects_screen.dart';
 import 'package:child/features/tasks/tasks_screen.dart';
 import 'package:child/main_shell_screen.dart';
@@ -31,16 +38,16 @@ class AppRoutes {
   static const String settings = '/settings';
   static const String payments = '/payments';
 
-  static const wallet = '/wallet';
-  static const school = '/school';
-  static const auth = '/settings/auth';
-  static const schoolDetail = '/school-detail';
-  static const schoolChildren = '/school-children';
-  static const transactions = '/transactions';
-  static const personalInfo = '/personal-info';
-  static const privacy = '/privacy';
-  static const help = '/settings/help';
-  static const calendar = '/calendar';
+  static const wallet = '/settings/wallet';
+  static const school = '/settings/school';
+  static const securitySettings = '/settings/security-settings';
+  static const schoolDetail = '/settings/school-detail';
+  static const schoolChildren = '/settings/school-children';
+  static const transactions = '/settings/transactions';
+  static const personalInfo = '/settings/personal-info';
+  static const privacy = '/settings/privacy';
+  static const helpAndFaqs = '/settings/help-and-faqs';
+  static const calendar = '/settings/calendar';
 }
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(
@@ -80,10 +87,41 @@ final GoRouter appRouter = GoRouter(
           path: AppRoutes.settings,
           builder: (context, state) => const SettingsScreen(),
           routes: [
-            GoRoute(path: "/help", builder: (_, __) => const HelpScreen()),
             GoRoute(
-              path: "/auth",
-              builder: (context, state) => const AuthScreen(),
+              path: "/help-and-faqs",
+              builder: (_, __) => const HelpScreen(),
+            ),
+            GoRoute(
+              path: "/security-settings",
+              builder: (context, state) => const SecuritySettingScreen(),
+            ),
+            GoRoute(
+              path: "/personal-info",
+              builder: (context, state) => const PersonalInfoScreen(),
+            ),
+            GoRoute(
+              path: "/transactions",
+              builder: (context, state) => const TransactionsScreen(),
+            ),
+            GoRoute(
+              path: "/school-detail",
+              builder: (context, state) => const SchoolDetailScreen(),
+            ),
+            GoRoute(
+              path: "/school-children",
+              builder: (context, state) => const SchoolChildrenScreen(),
+            ),
+            GoRoute(
+              path: "/calendar",
+              builder: (context, state) => const AcademicCalendarScreen(),
+            ),
+            GoRoute(
+              path: "/privacy",
+              builder: (context, state) => const PrivacyScreen(),
+            ),
+            GoRoute(
+              path: "/wallet",
+              builder: (context, state) => const WalletScreen(),
             ),
           ],
         ),

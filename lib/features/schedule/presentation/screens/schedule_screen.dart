@@ -1,6 +1,6 @@
 import 'package:child/core/theme/app_theme.dart';
 import 'package:child/core/utils/app_icons.dart';
-import 'package:child/core/widgets/skeletons.dart';
+import 'package:child/core/widgets/loading.dart';
 import 'package:child/features/dashboard/presentation/widgets/schedule_tile.dart';
 import 'package:child/features/schedule/presentation/bloc/schedule_bloc.dart';
 import 'package:flutter/material.dart';
@@ -36,19 +36,18 @@ class _ScheduleView extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
     final today = DateTime.now().weekday;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Schedule')),
-      body: BlocBuilder<ScheduleBloc, ScheduleState>(
-        builder: (context, state) {
-          if (state is ScheduleLoading) {
-            return const ScheduleSkeleton();
-          }
-          if (state is ScheduleSuccess) {
-            return Column(
+    return BlocBuilder<ScheduleBloc, ScheduleState>(
+      builder: (context, state) {
+        if (state is ScheduleLoading) {
+          return const LoadingView(comment: "loading schedule");
+        }
+        if (state is ScheduleSuccess) {
+          return Scaffold(
+            appBar: AppBar(title: const Text('Schedule')),
+            body: Column(
               children: [
-                // Day selector
                 Container(
-                  margin: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                  margin: const EdgeInsets.fromLTRB(8, 4, 8, 0),
                   padding: const EdgeInsets.all(5),
                   decoration: BoxDecoration(
                     color: isDark ? AppColors.cardDark : AppColors.cardLight,
@@ -123,7 +122,7 @@ class _ScheduleView extends StatelessWidget {
                 ),
                 // Day label + class count
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
+                  padding: const EdgeInsets.fromLTRB(8, 12, 8, 8),
                   child: Row(
                     children: [
                       Text(
@@ -157,19 +156,20 @@ class _ScheduleView extends StatelessWidget {
                   child: state.daySchedules.isEmpty
                       ? _buildEmpty(context)
                       : ListView.separated(
-                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 80),
+                          padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
                           itemCount: state.daySchedules.length,
-                          separatorBuilder: (_, _) => const SizedBox(height: 8),
+                          separatorBuilder: (_, _) => const SizedBox(height: 6),
                           itemBuilder: (context, i) =>
                               ScheduleTile(schedule: state.daySchedules[i]),
                         ),
                 ),
               ],
-            );
-          }
-          return const SizedBox.shrink();
-        },
-      ),
+            ),
+          );
+        } else {
+          return SizedBox.shrink();
+        }
+      },
     );
   }
 

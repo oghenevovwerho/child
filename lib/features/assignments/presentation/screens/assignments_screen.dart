@@ -1,3 +1,4 @@
+import 'package:child/core/widgets/loading.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -7,7 +8,6 @@ import 'package:child/app_router.dart';
 import 'package:child/core/utils/app_icons.dart';
 import 'package:child/core/utils/app_models.dart';
 import 'package:child/features/assignments/presentation/bloc/assignments_bloc.dart';
-import 'package:child/core/widgets/skeletons.dart';
 
 class AssignmentsScreen extends StatelessWidget {
   const AssignmentsScreen({super.key});
@@ -43,7 +43,7 @@ class _AssignmentsView extends StatelessWidget {
       body: BlocBuilder<AssignmentsBloc, AssignmentsState>(
         builder: (context, state) {
           if (state is AssignmentsLoading) {
-            return const AssignmentsSkeleton();
+            return const LoadingView(comment: "loading assignments");
           }
           if (state is AssignmentsSuccess) {
             return Column(

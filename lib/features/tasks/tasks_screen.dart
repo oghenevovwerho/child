@@ -67,7 +67,7 @@ class _TasksViewState extends State<_TasksView> with TickerProviderStateMixin {
       body: BlocBuilder<TasksBloc, TasksState>(
         builder: (context, state) {
           if (state is TasksInitial || state is TasksLoading) {
-            return const LoadingView(comment: 'onto tasks...');
+            return const LoadingView(comment: 'loading tasks...');
           }
           if (state is TasksError) {
             return _ErrorView(message: state.message);
@@ -77,22 +77,6 @@ class _TasksViewState extends State<_TasksView> with TickerProviderStateMixin {
               controller: _scrollController,
               physics: const BouncingScrollPhysics(),
               slivers: [
-                // ── App Bar ────────────────────────────────────────────────
-                // _TasksSliverAppBar(
-                //   isScrolled: _isScrolled,
-                //   isDark: isDark,
-                //   searchVisible: _searchVisible,
-                //   overdueCount: state.overdueCount,
-                //   onSearchToggle: () {
-                //     setState(() => _searchVisible = !_searchVisible);
-                //     if (!_searchVisible) {
-                //       _searchController.clear();
-                //       context.read<TasksBloc>().add(
-                //         const TasksSearchChangedEvent(''),
-                //       );
-                //     }
-                //   },
-                // ),
                 GenericExpandableBar(
                   context: context,
                   scrolled: _isScrolled,
@@ -336,7 +320,6 @@ class _SearchBar extends StatelessWidget {
         child: TextField(
           controller: controller,
           onChanged: onChanged,
-          autofocus: true,
           style: tt.bodyLarge?.copyWith(
             color: isDark ? Colors.white : AppColors.bgDark,
           ),

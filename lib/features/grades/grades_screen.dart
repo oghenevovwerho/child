@@ -69,7 +69,7 @@ class _GradesScreenBodyState extends State<_GradesScreenBody> {
         builder: (context, state) {
           if (state.status == GradesStatus.loading ||
               state.status == GradesStatus.initial) {
-            return LoadingView(comment: 'onto grades...');
+            return LoadingView(comment: 'loading grades...');
           }
           return CustomScrollView(
             controller: _scrollController,

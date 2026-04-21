@@ -147,7 +147,7 @@ class SettingsTile extends StatelessWidget {
                           title,
                           style: Theme.of(
                             context,
-                          ).textTheme.titleSmall?.copyWith(color: titleColor),
+                          ).textTheme.titleMedium?.copyWith(color: titleColor),
                         ),
                         if (subtitle != null) ...[
                           const SizedBox(height: 1),
@@ -336,7 +336,7 @@ class StatusPill extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Text(

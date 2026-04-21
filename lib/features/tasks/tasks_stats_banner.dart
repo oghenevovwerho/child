@@ -78,7 +78,7 @@ class TasksStatsBanner extends StatelessWidget {
                 const SizedBox(height: 14),
                 // Four stat tiles
                 Row(
-                  mainAxisAlignment: .spaceAround,
+                  mainAxisAlignment: .spaceBetween,
                   mainAxisSize: .max,
                   children: [
                     _StatTile(
