@@ -1,5 +1,6 @@
 import 'package:child/features/auth/presentation/screens/login_screen.dart';
 import 'package:child/features/auth/presentation/screens/splash_screen.dart';
+import 'package:child/features/schedule/schedules_screen.dart';
 import 'package:child/features/home/presentation/screens/home_screen.dart';
 import 'package:child/features/settings/calendar/academic_calendar_screen.dart';
 import 'package:child/features/settings/help/faq.dart';
@@ -8,7 +9,6 @@ import 'package:child/features/notifications/presentation/screens/notifications_
 import 'package:child/features/payment/payment_bloc.dart';
 import 'package:child/features/payment/payment_entry.dart';
 import 'package:child/features/payment/payment_models.dart';
-import 'package:child/features/schedule/presentation/screens/schedule_screen.dart';
 import 'package:child/features/settings/personal_info/peorsonal_info_screen.dart';
 import 'package:child/features/settings/privacy/privacy_screen.dart';
 import 'package:child/features/settings/school/school_children_screen.dart';
@@ -140,7 +140,7 @@ final GoRouter appRouter = GoRouter(
         GoRoute(
           path: AppRoutes.schedule,
           pageBuilder: (context, state) =>
-              const NoTransitionPage(child: ScheduleScreen()),
+              const NoTransitionPage(child: SchedulesScreen()),
         ),
         GoRoute(
           path: AppRoutes.payments,

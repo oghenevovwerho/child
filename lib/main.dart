@@ -2,6 +2,7 @@ import 'package:child/app_router.dart';
 import 'package:child/core/claude_notes.dart';
 import 'package:child/core/theme/app_theme.dart';
 import 'package:child/core/theme/theme_bloc.dart';
+import 'package:child/features/schedule/schedules_bloc.dart';
 import 'package:child/features/payment/fee_item_bloc.dart';
 import 'package:child/features/payment/payment_bloc.dart';
 import 'package:child/features/payment/payment_models.dart';
@@ -66,6 +67,7 @@ class _ChildAppState extends State<ChildApp> {
             repository: PaystackRepository(secretKey: _key(live: true)),
           ),
         ),
+        BlocProvider(create: (_) => SchedulesBloc()),
         BlocProvider(
           create: (_) => FeeItemBloc(
             FeeLineItem(

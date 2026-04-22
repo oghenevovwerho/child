@@ -403,4 +403,40 @@ class AppIcons {
   static const terms = FluentIcons.document_text_24_filled;
   static const trash = FluentIcons.delete_24_filled;
   static const mapPin = FluentIcons.map_24_filled;
+
+  static IconData get scheduleActive => FluentIcons.calendar_ltr_24_filled;
+
+  static IconData get gradesActive => FluentIcons.badge_24_filled;
+  static IconData get timetable => FluentIcons.grid_24_regular;
+  static IconData get timetableFilled => FluentIcons.grid_24_filled;
+  static IconData get clockRegular => FluentIcons.clock_24_regular;
+  static IconData get event => FluentIcons.calendar_star_24_regular;
+  static IconData get eventFilled => FluentIcons.calendar_star_24_filled;
+
+  static IconData get addFilled => FluentIcons.add_circle_24_filled;
+  static IconData get bell => FluentIcons.alert_24_regular;
+  static IconData get bellFilled => FluentIcons.alert_24_filled;
+  static IconData get bellOff => FluentIcons.alert_off_24_regular;
+  static IconData get chevronLeft => FluentIcons.chevron_left_24_regular;
+
+  // Subjects
+  static IconData get arts => FluentIcons.paint_brush_24_regular;
+  static IconData get civic => FluentIcons.flag_24_regular;
+  static IconData get technology => FluentIcons.laptop_24_regular;
+  static IconData get religion => FluentIcons.heart_24_regular;
+  static IconData get homeEcon => FluentIcons.food_24_regular;
+
+  // Events
+  static IconData get exam => FluentIcons.task_list_ltr_24_regular;
+  static IconData get holiday => FluentIcons.beach_24_regular;
+  static IconData get sports => FluentIcons.sport_24_regular;
+  static IconData get cultural => FluentIcons.diversity_24_regular;
+  static IconData get ptm => FluentIcons.people_24_regular;
+  static IconData get trip => FluentIcons.vehicle_bus_24_regular;
+  static IconData get assembly => FluentIcons.people_community_24_regular;
+  static IconData get deadline => FluentIcons.clock_alarm_24_regular;
+
+  // Misc
+  static IconData get door => FluentIcons.door_28_regular;
+  static IconData get timeAndDate => FluentIcons.calendar_clock_24_regular;
 }

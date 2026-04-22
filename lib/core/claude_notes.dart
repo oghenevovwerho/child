@@ -16,6 +16,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 //https://image.shutterstock.com/image-photo/sign-written-succession-planning-group-260nw-2629334035.jpg
 
+//cthU1XOETgmP3Zh87Aa7wQ:APA91bFmhSkMw68gjcTBRpt7bpxewXSrGvjOxC5OsQfvQdLT3C5MwweQAOr1BAsdrKw6axqUx5wNA5i6iDbXi7fSqBeBnl7kE0dx84PG8xwvx6z0INzzPEU
+
 // ─────────────────────────────────────────────────────────────────────────────
 // HOW TO USE
 // ─────────────────────────────────────────────────────────────────────────────
