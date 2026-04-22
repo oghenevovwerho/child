@@ -74,7 +74,7 @@ extension FeeCategoryX on FeeCategory {
       case FeeCategory.lab:
         return const Color(0xFF0F766E);
       case FeeCategory.exam:
-        return const Color(0xAAAB26AE);
+        return Colors.teal;
       case FeeCategory.pta:
         return const Color(0xFFF97316);
       case FeeCategory.bus:

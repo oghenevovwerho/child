@@ -1,6 +1,6 @@
 import 'package:child/features/auth/presentation/screens/login_screen.dart';
 import 'package:child/features/auth/presentation/screens/splash_screen.dart';
-import 'package:child/features/dashboard/presentation/screens/dashboard_screen.dart';
+import 'package:child/features/home/presentation/screens/home_screen.dart';
 import 'package:child/features/settings/calendar/academic_calendar_screen.dart';
 import 'package:child/features/settings/help/faq.dart';
 import 'package:child/features/grades/grades_screen.dart';
@@ -27,14 +27,14 @@ import 'package:go_router/go_router.dart';
 class AppRoutes {
   static const String splash = '/';
   static const String login = '/login';
-  static const String dashboard = '/dashboard';
-  static const String subjects = '/old_subjects';
-  static const String subjectDetail = '/old_subjects/:id';
-  static const String assignments = '/assignments';
-  static const String assignmentDetail = '/assignments/:id';
+  static const String home = '/home';
+  static const String subjects = '/subjects';
+  static const String subjectDetail = '/subjects/:id';
+  static const String tasks = '/tasks';
+  static const String assignmentDetail = '/tasks/:id';
   static const String grades = '/grades';
   static const String schedule = '/schedule';
-  static const String notifications = '/notifications';
+  static const String notifications = '/settings/notifications';
   static const String settings = '/settings';
   static const String payments = '/payments';
 
@@ -50,17 +50,14 @@ class AppRoutes {
   static const calendar = '/settings/calendar';
 }
 
-final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(
-  debugLabel: 'root',
-);
-final GlobalKey<NavigatorState> _shellNavigatorKey = GlobalKey<NavigatorState>(
-  debugLabel: 'shell',
-);
+final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+final _shellNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'shell');
 
 final GoRouter appRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
   initialLocation: AppRoutes.splash,
   debugLogDiagnostics: false,
+  errorPageBuilder: (context, state) => NoTransitionPage(child: SplashScreen()),
   routes: [
     GoRoute(
       path: AppRoutes.splash,
@@ -70,16 +67,7 @@ final GoRouter appRouter = GoRouter(
       path: AppRoutes.login,
       builder: (context, state) => const LoginScreen(),
     ),
-    GoRoute(
-      path: AppRoutes.notifications,
-      parentNavigatorKey: _rootNavigatorKey,
-      builder: (context, state) => const NotificationsScreen(),
-    ),
     ShellRoute(
-      // redirect: (context, state) async {
-      //   await Future.delayed(Duration(milliseconds: 5000));
-      //   return AppRoutes.auth;
-      // },
       navigatorKey: _shellNavigatorKey,
       builder: (context, state, child) => MainShellScreen(child: child),
       routes: [
@@ -89,7 +77,11 @@ final GoRouter appRouter = GoRouter(
           routes: [
             GoRoute(
               path: "/help-and-faqs",
-              builder: (_, __) => const HelpScreen(),
+              builder: (context, state) => const HelpScreen(),
+            ),
+            GoRoute(
+              path: "/notifications",
+              builder: (context, state) => const NotificationsScreen(),
             ),
             GoRoute(
               path: "/security-settings",
@@ -126,9 +118,9 @@ final GoRouter appRouter = GoRouter(
           ],
         ),
         GoRoute(
-          path: AppRoutes.dashboard,
+          path: AppRoutes.home,
           pageBuilder: (context, state) =>
-              const NoTransitionPage(child: DashboardScreen()),
+              const NoTransitionPage(child: HomeScreen()),
         ),
         GoRoute(
           path: AppRoutes.subjects,
@@ -136,7 +128,7 @@ final GoRouter appRouter = GoRouter(
               const NoTransitionPage(child: SubjectsScreen()),
         ),
         GoRoute(
-          path: AppRoutes.assignments,
+          path: AppRoutes.tasks,
           pageBuilder: (context, state) =>
               const NoTransitionPage(child: TasksScreen()),
         ),
@@ -183,7 +175,7 @@ final GoRouter appRouter = GoRouter(
               savedCards: savedCards,
               onSuccess: () {
                 context.read<PaymentBloc>().add(PaymentReset());
-                context.go(AppRoutes.dashboard);
+                context.go(AppRoutes.home);
               },
               onCancel: () => context.pop(),
             );

@@ -1,16 +1,37 @@
-import 'package:child/core/services/notification_service.dart';
+import 'package:child/app_router.dart';
+import 'package:child/core/claude_notes.dart';
+import 'package:child/core/theme/app_theme.dart';
+import 'package:child/core/theme/theme_bloc.dart';
 import 'package:child/features/payment/fee_item_bloc.dart';
 import 'package:child/features/payment/payment_bloc.dart';
 import 'package:child/features/payment/payment_models.dart';
 import 'package:child/features/payment/paystack_repository.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:child/core/theme/app_theme.dart';
-import 'package:child/core/theme/theme_bloc.dart';
-import 'package:child/app_router.dart';
+
+// =============================================================================
+// 5️⃣ MAIN ENTRY POINT (Freeze Fixed)
+// =============================================================================
 
 void main() async {
+  // WidgetsFlutterBinding.ensureInitialized();
+  // await Firebase.initializeApp();
+  //
+  // // 1️⃣ Non-blocking setup (listeners, plugin init, token fetch if already authorized)
+  // await NotificationManager.setup();
+  // runApp(const ChildApp());
+  //
+  // // 3️⃣ Defer permission prompt until after first frame is rendered
+  // WidgetsBinding.instance.addPostFrameCallback((_) {
+  //   NotificationManager.requestPermission();
+  // });
+
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+  await NotificationService.instance.initialize();
+  NotificationNavigator.instance.attach(appRouter);
+  NotificationImageHelper.clearOldCache().ignore();
   runApp(const ChildApp());
 }
 
@@ -29,12 +50,11 @@ class _ChildAppState extends State<ChildApp> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      Future.delayed(Duration(seconds: 8), () async {
-        await NotificationService.instance.init();
-        await NotificationService.instance.requestNotificationPermission();
-      });
-    });
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   Future.delayed(Duration(seconds: 5), () async {
+    //     await NotificationManager.initialize();
+    //   });
+    // });
   }
 
   @override

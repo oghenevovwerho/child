@@ -1,20 +1,41 @@
 import 'package:child/app_router.dart';
+import 'package:child/core/claude_notes.dart';
 import 'package:child/core/theme/app_theme.dart';
 import 'package:child/core/utils/app_icons.dart';
 import 'package:child/core/utils/app_models.dart';
 import 'package:child/core/widgets/loading.dart';
-import 'package:child/features/dashboard/presentation/bloc/dashboard_bloc.dart';
-import 'package:child/features/dashboard/presentation/widgets/assignment_card.dart';
-import 'package:child/features/dashboard/presentation/widgets/greeting_header.dart';
-import 'package:child/features/dashboard/presentation/widgets/schedule_tile.dart';
-import 'package:child/features/dashboard/presentation/widgets/stat_card.dart';
+import 'package:child/features/home/presentation/bloc/dashboard_bloc.dart';
+import 'package:child/features/home/presentation/widgets/assignment_card.dart';
+import 'package:child/features/home/presentation/widgets/greeting_header.dart';
+import 'package:child/features/home/presentation/widgets/schedule_tile.dart';
+import 'package:child/features/home/presentation/widgets/stat_card.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-class DashboardScreen extends StatelessWidget {
-  const DashboardScreen({super.key});
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await NotificationService.instance.requestPermissions();
+      NotificationNavigator.instance.processPendingNavigation();
+    });
+
+    // After login
+    //await NotificationService.instance.tokenManager.uploadToken(null, userId: userId);
+
+    // After logout
+    //await NotificationService.instance.tokenManager.deregisterToken(userId: userId);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +54,7 @@ class _DashboardView extends StatelessWidget {
     return BlocBuilder<DashboardBloc, DashboardState>(
       builder: (context, state) {
         if (state is DashboardLoading) {
-          return LoadingView(comment: "loading dashboard");
+          return LoadingView(comment: "loading home");
         }
         return Scaffold(
           body: RefreshIndicator(
@@ -97,47 +118,6 @@ class _DashboardView extends StatelessWidget {
           ),
         ],
       ),
-      actions: [
-        Stack(
-          alignment: Alignment.center,
-          children: [
-            IconButton(
-              icon: const Icon(AppIcons.notificationsOut),
-              onPressed: () => context.push(AppRoutes.notifications),
-            ),
-            if (state is DashboardSuccess && state.unreadNotifications > 0)
-              Positioned(
-                top: 8,
-                right: 8,
-                child: Container(
-                  width: 16,
-                  height: 16,
-                  decoration: BoxDecoration(
-                    color: AppColors.error,
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: isDark
-                          ? AppColors.surfaceDark
-                          : AppColors.surfaceLight,
-                      width: 1.5,
-                    ),
-                  ),
-                  child: Center(
-                    child: Text(
-                      '${state.unreadNotifications}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 9,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
-        const SizedBox(width: 4),
-      ],
     );
   }
 
@@ -177,7 +157,7 @@ class _DashboardView extends StatelessWidget {
             title: 'Upcoming Tasks',
             icon: AppIcons.assignmentsOut,
             count: state.pendingAssignments.length,
-            onTap: () => context.go(AppRoutes.assignments),
+            onTap: () => context.go(AppRoutes.tasks),
           ),
           const SizedBox(height: 8),
           if (state.pendingAssignments.isEmpty)
@@ -192,7 +172,7 @@ class _DashboardView extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 4),
                 child: AssignmentCard(
                   assignment: a,
-                  onTap: () => context.push('${AppRoutes.assignments}/${a.id}'),
+                  onTap: () => context.push('${AppRoutes.tasks}/${a.id}'),
                 ),
               ),
             ),

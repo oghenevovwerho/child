@@ -1,4 +1,3 @@
-import 'package:child/core/services/notification_service.dart';
 import 'package:child/core/theme/app_theme.dart';
 import 'package:child/core/utils/app_icons.dart';
 import 'package:child/core/widgets/generic_bar.dart';
@@ -190,12 +189,12 @@ class _LoadedBody extends StatelessWidget {
               icon: AppIcons.tune,
               isDark: isDark,
               onTap: () async {
-                await NotificationService.instance.show(
-                  id: 1,
-                  title: 'Assignment Due',
-                  body: 'Math homework is due tomorrow!',
-                  payload: 'assignment_1',
-                );
+                // await NotificationService.instance.show(
+                //   id: 1,
+                //   title: 'Assignment Due',
+                //   body: 'Math homework is due tomorrow!',
+                //   payload: 'assignment_1',
+                // );
               },
             ),
             const SizedBox(width: 8),

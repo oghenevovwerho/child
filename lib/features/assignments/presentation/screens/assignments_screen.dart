@@ -146,9 +146,8 @@ class _AssignmentsView extends StatelessWidget {
                             return _AssignmentTile(
                               assignment: a,
                               isDark: isDark,
-                              onTap: () => context.push(
-                                '${AppRoutes.assignments}/${a.id}',
-                              ),
+                              onTap: () =>
+                                  context.push('${AppRoutes.tasks}/${a.id}'),
                             );
                           },
                         ),

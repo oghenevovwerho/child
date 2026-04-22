@@ -1,7 +1,7 @@
 import 'package:child/core/theme/app_theme.dart';
 import 'package:child/core/utils/app_icons.dart';
 import 'package:child/core/widgets/loading.dart';
-import 'package:child/features/dashboard/presentation/widgets/schedule_tile.dart';
+import 'package:child/features/home/presentation/widgets/schedule_tile.dart';
 import 'package:child/features/schedule/presentation/bloc/schedule_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

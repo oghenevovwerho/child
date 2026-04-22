@@ -31,7 +31,7 @@ class _LoginScreenState extends State<LoginScreen> {
     await Future<void>.delayed(const Duration(seconds: 2));
     if (mounted) {
       setState(() => _loading = false);
-      context.go(AppRoutes.dashboard);
+      context.go(AppRoutes.home);
     }
   }
 

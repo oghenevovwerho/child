@@ -72,36 +72,7 @@ class _SettingsView extends StatelessWidget {
       snap: true,
       pinned: false,
       backgroundColor: isDark ? AppColors.bgDark : AppColors.bgLight,
-      title: Text(
-        'Settings',
-        style: Theme.of(context).textTheme.headlineMedium,
-      ),
-      actions: [
-        badges.Badge(
-          badgeContent: const Text(
-            '3',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 9,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-          badgeStyle: const badges.BadgeStyle(
-            badgeColor: AppColors.error,
-            padding: EdgeInsets.all(4),
-          ),
-          child: IconButton(
-            icon: Icon(
-              AppIcons.notification,
-              color: isDark
-                  ? AppColors.textPrimaryDark
-                  : AppColors.textPrimaryLight,
-            ),
-            onPressed: () => context.go(AppRoutes.notifications),
-          ),
-        ),
-        const SizedBox(width: 4),
-      ],
+      title: Text('Settings', style: Theme.of(context).textTheme.displayMedium),
     );
   }
 
@@ -471,16 +442,36 @@ class _SettingsView extends StatelessWidget {
         SectionCard(
           children: [
             SettingsTile(
+              icon: AppIcons.notifications,
+              title: 'All Notifications',
+              subtitle: 'View all In-app notifications',
+              onTap: () => context.push(AppRoutes.notifications),
+              trailing: badges.Badge(
+                badgeContent: Text(
+                  "2",
+                  style: context.textTheme.bodyMedium?.copyWith(
+                    color: AppColors.onPrimary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                badgeStyle: badges.BadgeStyle(badgeColor: AppColors.primary),
+                showBadge: true,
+                position: badges.BadgePosition.topEnd(top: -20, end: -10),
+                child: Icon(
+                  AppIcons.chevronRight,
+                  size: 16,
+                  color: isDark
+                      ? AppColors.textMutedDark
+                      : AppColors.textMutedLight,
+                ),
+              ),
+            ),
+            SettingsTile(
               icon: AppIcons.notification,
-              title: 'Push Notifications',
+              title: 'Notification settings',
               subtitle: 'In-app and device push alerts',
               onTap: () =>
                   context.read<SettingsBloc>().add(const PushToggled()),
-              trailing: Switch(
-                value: n.pushEnabled,
-                onChanged: (_) =>
-                    context.read<SettingsBloc>().add(const PushToggled()),
-              ),
             ),
             SettingsTile(
               icon: AppIcons.mail,
@@ -494,17 +485,17 @@ class _SettingsView extends StatelessWidget {
                     context.read<SettingsBloc>().add(const EmailToggled()),
               ),
             ),
-            SettingsTile(
-              icon: AppIcons.phone,
-              title: 'SMS Alerts',
-              subtitle: 'Sent to ${state.user.phone}',
-              onTap: () => context.read<SettingsBloc>().add(const SmsToggled()),
-              trailing: Switch(
-                value: n.smsEnabled,
-                onChanged: (_) =>
-                    context.read<SettingsBloc>().add(const SmsToggled()),
-              ),
-            ),
+            // SettingsTile(
+            //   icon: AppIcons.phone,
+            //   title: 'SMS Alerts',
+            //   subtitle: 'Sent to ${state.user.phone}',
+            //   onTap: () => context.read<SettingsBloc>().add(const SmsToggled()),
+            //   trailing: Switch(
+            //     value: n.smsEnabled,
+            //     onChanged: (_) =>
+            //         context.read<SettingsBloc>().add(const SmsToggled()),
+            //   ),
+            // ),
             _buildSubToggle(
               context,
               isDark,

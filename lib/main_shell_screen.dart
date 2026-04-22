@@ -13,7 +13,7 @@ class MainShellScreen extends StatelessWidget {
 
   int _locationIndex(String loc) {
     if (loc.startsWith(AppRoutes.subjects)) return 1;
-    if (loc.startsWith(AppRoutes.assignments)) return 2;
+    if (loc.startsWith(AppRoutes.tasks)) return 2;
     if (loc.startsWith(AppRoutes.grades)) return 3;
     if (loc.startsWith(AppRoutes.schedule)) return 4;
     if (loc.startsWith(AppRoutes.payments)) return 5;
@@ -24,11 +24,11 @@ class MainShellScreen extends StatelessWidget {
   void _onTap(BuildContext context, int i) {
     switch (i) {
       case 0:
-        context.go(AppRoutes.dashboard);
+        context.go(AppRoutes.home);
       case 1:
         context.go(AppRoutes.subjects);
       case 2:
-        context.go(AppRoutes.assignments);
+        context.go(AppRoutes.tasks);
       case 3:
         context.go(AppRoutes.grades);
       case 4:
@@ -67,8 +67,8 @@ class MainShellScreen extends StatelessWidget {
             child: Row(
               children: [
                 _NavItem(
-                  icon: AppIcons.gridView,
-                  activeIcon: AppIcons.gridViewFilled,
+                  icon: AppIcons.bank,
+                  activeIcon: AppIcons.bankFilled,
                   label: 'Home',
                   isActive: current == 0,
                   onTap: () => _onTap(context, 0),

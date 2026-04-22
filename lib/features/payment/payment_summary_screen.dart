@@ -133,6 +133,7 @@ class _PaymentSummaryScreenState extends State<PaymentSummaryScreen>
               },
             ),
           ),
+          SliverToBoxAdapter(child: SizedBox(height: 4)),
         ],
       ),
     );
@@ -557,15 +558,15 @@ class FeeInvoiceCard extends StatelessWidget {
                                 color: AppColors.error.withAlpha(80),
                                 width: 0.75,
                               ),
-                              color: AppColors.error.withAlpha(50),
+                              color: AppColors.error.withAlpha(30),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text(
-                              "overdue",
+                              "Overdue",
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.error.withAlpha(250),
+                                color: AppColors.error,
                               ),
                             ),
                           );
@@ -736,7 +737,7 @@ class StatsBanner extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
 
     return Container(
-      margin: const EdgeInsets.fromLTRB(8, 12, 8, 12),
+      margin: const EdgeInsets.fromLTRB(8, 12, 8, 10),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -798,7 +799,7 @@ class StatsBanner extends StatelessWidget {
                     _PointsPill(),
                   ],
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 20),
                 // Four stat tiles
                 Row(
                   mainAxisAlignment: .spaceBetween,
@@ -906,7 +907,7 @@ class _PointsPill extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.18),
-        borderRadius: BorderRadius.circular(13),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: Colors.white.withValues(alpha: 0.3),
           width: 1,
@@ -914,7 +915,7 @@ class _PointsPill extends StatelessWidget {
       ),
       child: Text(
         'Total \u20A6${NumberFormat.decimalPattern("en_US").format(totalAmount)}',
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(
           color: Colors.white,
           fontWeight: FontWeight.w700,
         ),
