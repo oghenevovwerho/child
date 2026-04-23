@@ -1,6 +1,6 @@
 import 'package:child/core/theme/app_theme.dart';
-import 'package:child/core/utils/app_icons.dart';
-import 'package:child/core/widgets/gradient_card.dart';
+import 'package:child/core/app_icons.dart';
+import 'package:child/features/settings/gradient_card.dart';
 import 'package:child/features/settings/bloc/data.dart';
 import 'package:child/features/settings/transactions/transactions_bloc.dart';
 import 'package:flutter/material.dart';

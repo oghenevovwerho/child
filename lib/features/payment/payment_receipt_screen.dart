@@ -1,5 +1,5 @@
 import 'package:badges/badges.dart' as badges;
-import 'package:child/core/utils/app_icons.dart';
+import 'package:child/core/app_icons.dart';
 import 'package:child/core/theme/app_theme.dart';
 import 'package:child/features/payment/fee_item_bloc.dart';
 import 'package:child/features/payment/payment_models.dart';

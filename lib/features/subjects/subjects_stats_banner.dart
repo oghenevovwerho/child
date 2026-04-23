@@ -1,5 +1,5 @@
 import 'package:child/core/theme/app_theme.dart';
-import 'package:child/core/utils/app_icons.dart';
+import 'package:child/core/app_icons.dart';
 import 'package:child/features/subjects/app_models.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';

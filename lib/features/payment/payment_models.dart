@@ -1,4 +1,3 @@
-import 'package:child/core/utils/extensions.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -786,9 +785,6 @@ class ChargeResponse extends Equatable {
   });
 
   factory ChargeResponse.fromJson(Map<String, dynamic> json) {
-    "+++++++++++++++++++++++".print;
-    json.print;
-    "+++++++++++++++++++++++".print;
     final data = json['data'] as Map<String, dynamic>? ?? {};
     return ChargeResponse(
       status: json['status'] as bool? ?? false,

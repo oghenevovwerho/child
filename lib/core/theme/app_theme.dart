@@ -112,7 +112,6 @@ class AppColors {
 class AppTextStyles {
   static TextTheme build({required bool dark}) {
     final prim = dark ? AppColors.textPrimDark : AppColors.textPrimLight;
-    final sec = dark ? AppColors.textSecDark : AppColors.textSecLight;
 
     return TextTheme(
       displayLarge: GoogleFonts.winkySans(
@@ -219,11 +218,11 @@ class AppTheme {
     final border = isDark ? AppColors.borderDark : AppColors.borderLight;
     final tPrim = isDark ? AppColors.textPrimDark : AppColors.textPrimLight;
     final tSec = isDark ? AppColors.textSecDark : AppColors.textSecLight;
-    final primc = isDark ? AppColors.primaryLight : AppColors.primary;
+    final primColor = isDark ? AppColors.primaryLight : AppColors.primary;
 
     final colorScheme = ColorScheme(
       brightness: brightness,
-      primary: primc,
+      primary: primColor,
       onPrimary: isDark ? Colors.black : Colors.white,
       primaryContainer: isDark
           ? AppColors.primaryDark
@@ -324,7 +323,7 @@ class AppTheme {
 
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: primc,
+          backgroundColor: primColor,
           foregroundColor: isDark ? Colors.black : Colors.white,
           elevation: 0,
           shadowColor: Colors.transparent,
@@ -341,8 +340,8 @@ class AppTheme {
 
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: primc,
-          side: BorderSide(color: primc, width: 1.5),
+          foregroundColor: primColor,
+          side: BorderSide(color: primColor, width: 1.5),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -356,7 +355,7 @@ class AppTheme {
 
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: primc,
+          foregroundColor: primColor,
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           textStyle: GoogleFonts.winkySans(
@@ -383,7 +382,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: primc, width: 2),
+          borderSide: BorderSide(color: primColor, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -398,14 +397,14 @@ class AppTheme {
 
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: surf,
-        indicatorColor: primc.withValues(alpha: 0.15),
+        indicatorColor: primColor.withValues(alpha: 0.15),
         elevation: 0,
         height: 62,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         iconTheme: WidgetStateProperty.resolveWith(
           (s) => IconThemeData(
             size: 22,
-            color: s.contains(WidgetState.selected) ? primc : tSec,
+            color: s.contains(WidgetState.selected) ? primColor : tSec,
           ),
         ),
         labelTextStyle: WidgetStateProperty.resolveWith(
@@ -414,14 +413,14 @@ class AppTheme {
             fontWeight: s.contains(WidgetState.selected)
                 ? FontWeight.w700
                 : FontWeight.w400,
-            color: s.contains(WidgetState.selected) ? primc : tSec,
+            color: s.contains(WidgetState.selected) ? primColor : tSec,
           ),
         ),
       ),
 
       chipTheme: ChipThemeData(
         backgroundColor: isDark ? AppColors.card2Dark : AppColors.card2Light,
-        selectedColor: primc,
+        selectedColor: primColor,
         disabledColor: border,
         labelStyle: GoogleFonts.winkySans(
           fontSize: 12,
@@ -435,7 +434,7 @@ class AppTheme {
       dividerTheme: DividerThemeData(color: border, thickness: 1, space: 1),
 
       progressIndicatorTheme: ProgressIndicatorThemeData(
-        color: primc,
+        color: primColor,
         linearTrackColor: isDark
             ? AppColors.borderDark
             : AppColors.primaryContainer,
@@ -446,21 +445,21 @@ class AppTheme {
       ),
 
       sliderTheme: SliderThemeData(
-        activeTrackColor: primc,
+        activeTrackColor: primColor,
         inactiveTrackColor: isDark
             ? AppColors.borderDark
             : AppColors.primaryContainer,
-        thumbColor: primc,
-        overlayColor: primc.withValues(alpha: 0.12),
+        thumbColor: primColor,
+        overlayColor: primColor.withValues(alpha: 0.12),
       ),
 
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? primc : tSec,
+          (s) => s.contains(WidgetState.selected) ? primColor : tSec,
         ),
         trackColor: WidgetStateProperty.resolveWith(
           (s) => s.contains(WidgetState.selected)
-              ? primc.withValues(alpha: 0.35)
+              ? primColor.withValues(alpha: 0.35)
               : isDark
               ? AppColors.borderDark
               : const Color(0xFFDDDDEE),
@@ -469,7 +468,7 @@ class AppTheme {
 
       checkboxTheme: CheckboxThemeData(
         fillColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? primc : Colors.transparent,
+          (s) => s.contains(WidgetState.selected) ? primColor : Colors.transparent,
         ),
         checkColor: WidgetStateProperty.all(
           isDark ? Colors.black : Colors.white,
@@ -479,9 +478,9 @@ class AppTheme {
       ),
 
       tabBarTheme: TabBarThemeData(
-        labelColor: primc,
+        labelColor: primColor,
         unselectedLabelColor: tSec,
-        indicatorColor: primc,
+        indicatorColor: primColor,
         indicatorSize: TabBarIndicatorSize.tab,
         labelStyle: GoogleFonts.winkySans(
           fontSize: 13,
@@ -495,14 +494,14 @@ class AppTheme {
       ),
 
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: primc,
+        backgroundColor: primColor,
         foregroundColor: isDark ? Colors.black : Colors.white,
         elevation: 4,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
 
       listTileTheme: ListTileThemeData(
-        iconColor: primc,
+        iconColor: primColor,
         tileColor: card,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -561,7 +560,7 @@ class AppTheme {
 
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: surf,
-        selectedItemColor: primc,
+        selectedItemColor: primColor,
         unselectedItemColor: tSec,
         type: BottomNavigationBarType.fixed,
         elevation: 0,

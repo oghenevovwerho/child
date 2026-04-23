@@ -1,5 +1,5 @@
 import 'package:child/core/theme/app_theme.dart';
-import 'package:child/core/utils/app_icons.dart';
+import 'package:child/core/app_icons.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 

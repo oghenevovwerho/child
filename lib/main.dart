@@ -1,5 +1,5 @@
 import 'package:child/app_router.dart';
-import 'package:child/core/claude_notes.dart';
+import 'package:child/core/notification_service.dart';
 import 'package:child/core/theme/app_theme.dart';
 import 'package:child/core/theme/theme_bloc.dart';
 import 'package:child/features/schedule/schedules_bloc.dart';
@@ -11,23 +11,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-// =============================================================================
-// 5️⃣ MAIN ENTRY POINT (Freeze Fixed)
-// =============================================================================
-
 void main() async {
-  // WidgetsFlutterBinding.ensureInitialized();
-  // await Firebase.initializeApp();
-  //
-  // // 1️⃣ Non-blocking setup (listeners, plugin init, token fetch if already authorized)
-  // await NotificationManager.setup();
-  // runApp(const ChildApp());
-  //
-  // // 3️⃣ Defer permission prompt until after first frame is rendered
-  // WidgetsBinding.instance.addPostFrameCallback((_) {
-  //   NotificationManager.requestPermission();
-  // });
-
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   await NotificationService.instance.initialize();

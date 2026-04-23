@@ -1,7 +1,7 @@
 import 'package:badges/badges.dart' as badges;
+import 'package:child/core/extensions/on_context.dart';
 import 'package:child/core/theme/app_theme.dart';
-import 'package:child/core/utils/app_icons.dart';
-import 'package:child/core/utils/extensions.dart';
+import 'package:child/core/app_icons.dart';
 import 'package:child/features/schedule/app_models.dart';
 import 'package:child/features/schedule/schedules_bloc.dart';
 import 'package:flutter/material.dart';

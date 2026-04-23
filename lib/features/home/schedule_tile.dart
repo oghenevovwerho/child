@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:child/core/theme/app_theme.dart';
-import 'package:child/core/utils/app_models.dart';
-import 'package:child/core/utils/app_icons.dart';
+import 'package:child/core/state/app_models.dart';
+import 'package:child/core/app_icons.dart';
 
 class ScheduleTile extends StatelessWidget {
   final ClassSchedule schedule;

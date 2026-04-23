@@ -1,6 +1,6 @@
 import 'package:child/core/theme/app_theme.dart';
-import 'package:child/core/utils/app_icons.dart';
-import 'package:child/core/widgets/gradient_card.dart';
+import 'package:child/core/app_icons.dart';
+import 'package:child/features/settings/gradient_card.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 

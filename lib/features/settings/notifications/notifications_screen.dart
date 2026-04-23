@@ -1,10 +1,10 @@
 import 'package:child/core/widgets/loading.dart';
+import 'package:child/features/settings/notifications/bloc/notifications_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:child/core/theme/app_theme.dart';
-import 'package:child/core/utils/app_icons.dart';
-import 'package:child/core/utils/app_models.dart';
-import 'package:child/features/notifications/presentation/bloc/notifications_bloc.dart';
+import 'package:child/core/app_icons.dart';
+import 'package:child/core/state/app_models.dart';
 
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});

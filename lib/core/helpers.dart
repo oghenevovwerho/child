@@ -4,7 +4,7 @@
 import 'dart:math';
 
 String generateRandomEmail() {
-  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  const chars = 'abcdefghijklmnopqrstuvwxyz';
   final random = Random();
   final username = List.generate(
     8,

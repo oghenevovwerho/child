@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:child/core/utils/app_models.dart';
+import 'package:child/core/state/app_models.dart';
 
 // Events
 abstract class NotificationsEvent extends Equatable {
@@ -118,10 +118,7 @@ class NotificationsBloc extends Bloc<NotificationsEvent, NotificationsState> {
   void _emitSuccess(Emitter<NotificationsState> emit) {
     final unread = _notifications.where((n) => !n.isRead).length;
     emit(
-      NotificationsSuccess(
-        notifications: _notifications,
-        unreadCount: unread,
-      ),
+      NotificationsSuccess(notifications: _notifications, unreadCount: unread),
     );
   }
 }

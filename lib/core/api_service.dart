@@ -232,9 +232,9 @@ class ApiService {
     final params = <String, dynamic>{
       'page': page,
       'per_page': perPage,
-      if (childId != null) 'child_id': childId,
-      if (category != null) 'category': category,
-      if (type != null) 'type': type,
+      'child_id': ?childId,
+      'category': ?category,
+      'type': ?type,
     };
     return _getList('/transactions', queryParams: params);
   }

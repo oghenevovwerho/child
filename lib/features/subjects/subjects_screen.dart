@@ -1,5 +1,5 @@
 import 'package:child/core/theme/app_theme.dart';
-import 'package:child/core/utils/app_icons.dart';
+import 'package:child/core/app_icons.dart';
 import 'package:child/core/widgets/generic_bar.dart';
 import 'package:child/core/widgets/loading.dart';
 import 'package:child/features/subjects/app_models.dart';

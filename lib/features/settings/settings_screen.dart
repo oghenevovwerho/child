@@ -1,10 +1,10 @@
 import 'package:badges/badges.dart' as badges;
 import 'package:child/app_router.dart';
+import 'package:child/core/extensions/on_context.dart';
 import 'package:child/core/theme/theme_bloc.dart';
-import 'package:child/core/utils/app_icons.dart';
+import 'package:child/core/app_icons.dart';
 import 'package:child/core/theme/app_theme.dart';
-import 'package:child/core/utils/extensions.dart';
-import 'package:child/core/widgets/gradient_card.dart';
+import 'package:child/features/settings/gradient_card.dart';
 import 'package:child/features/settings/bloc/settings_bloc.dart';
 import 'package:child/features/settings/bloc/data.dart';
 import 'package:flutter/material.dart';

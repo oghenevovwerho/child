@@ -1,4 +1,4 @@
-import 'package:child/core/network/api_service.dart';
+import 'package:child/core/api_service.dart';
 import 'package:child/features/settings/bloc/data.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

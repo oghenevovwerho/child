@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:child/core/utils/app_models.dart';
+import 'package:child/core/state/app_models.dart';
 
 // Events
 abstract class DashboardEvent extends Equatable {
