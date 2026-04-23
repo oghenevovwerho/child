@@ -3,7 +3,7 @@ import 'package:child/features/payment/payment_channel_screen.dart';
 import 'package:child/features/payment/payment_models.dart';
 import 'package:child/features/payment/payment_processing_screen.dart';
 import 'package:child/features/payment/payment_receipt_screen.dart';
-import 'package:child/features/payment/payment_summary_screen.dart';
+import 'package:child/features/payment/+payment.dart';
 import 'package:child/features/payment/paystack_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
