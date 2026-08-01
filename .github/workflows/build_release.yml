@@ -53,14 +53,14 @@ jobs:
       - name: Build AAB
         run: |
           flutter build appbundle --release \
-            --target=lib/_main.dart \
+            --target=lib/main.dart \
             --build-name=${{ github.event.inputs.version_name }} \
             --build-number=${{ github.event.inputs.version_code }}
 
       - name: Build APK
         run: |
           flutter build apk --release \
-            --target=lib/_main.dart \
+            --target=lib/main.dart \
             --build-name=${{ github.event.inputs.version_name }} \
             --build-number=${{ github.event.inputs.version_code }}
 
