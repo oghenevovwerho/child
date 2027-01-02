@@ -1,7 +1,6 @@
 import 'package:child/core/theme/app_theme.dart';
 import 'package:child/core/app_icons.dart';
 import 'package:child/core/widgets/generic_bar.dart';
-import 'package:child/core/widgets/loading.dart';
 import 'package:child/app/tasks/app_models.dart';
 import 'package:child/app/tasks/task_card.dart';
 import 'package:child/app/tasks/tasks_bloc.dart';
