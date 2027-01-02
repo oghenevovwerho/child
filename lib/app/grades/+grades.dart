@@ -67,10 +67,10 @@ class _GradesScreenBodyState extends State<_GradesScreenBody> {
           : const Color(0xFFF5F5FF),
       body: BlocBuilder<GradesBloc, GradesState>(
         builder: (context, state) {
-          if (state.status == GradesStatus.loading ||
-              state.status == GradesStatus.initial) {
-            return LoadingView(comment: 'loading grades...');
-          }
+          // if (state.status == GradesStatus.loading ||
+          //     state.status == GradesStatus.initial) {
+          //   return LoadingView(comment: 'loading grades...');
+          // }
           return CustomScrollView(
             controller: _scrollController,
             physics: const BouncingScrollPhysics(),

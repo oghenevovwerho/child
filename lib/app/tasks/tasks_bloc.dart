@@ -7,7 +7,12 @@ part 'tasks_event.dart';
 part 'tasks_state.dart';
 
 class TasksBloc extends Bloc<TasksEvent, TasksState> {
-  TasksBloc() : super(const TasksInitial()) {
+  TasksBloc() : super(const TasksLoaded(
+    allTasks: [],
+    filteredTasks: [],
+    activeFilter: 'All',
+    searchQuery: '',
+  ),) {
     on<TasksLoadEvent>(_onLoad);
     on<TasksFilterChangedEvent>(_onFilterChanged);
     on<TasksSearchChangedEvent>(_onSearchChanged);

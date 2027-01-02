@@ -66,9 +66,9 @@ class _TasksViewState extends State<_TasksView> with TickerProviderStateMixin {
       backgroundColor: isDark ? AppColors.bgDark : AppColors.bgLight,
       body: BlocBuilder<TasksBloc, TasksState>(
         builder: (context, state) {
-          if (state is TasksInitial || state is TasksLoading) {
-            return const LoadingView(comment: 'loading tasks...');
-          }
+          // if (state is TasksInitial || state is TasksLoading) {
+          //   return const LoadingView(comment: 'loading tasks...');
+          // }
           if (state is TasksError) {
             return _ErrorView(message: state.message);
           }

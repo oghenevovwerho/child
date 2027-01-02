@@ -70,9 +70,9 @@ class _SubjectsViewState extends State<_SubjectsView>
       backgroundColor: isDark ? AppColors.bgDark : AppColors.bgLight,
       body: BlocBuilder<SubjectsBloc, SubjectsState>(
         builder: (context, state) {
-          if (state is SubjectsLoading || state is SubjectsInitial) {
-            return const LoadingView(comment: 'loading subjects...');
-          }
+          // if (state is SubjectsLoading || state is SubjectsInitial) {
+          //    return const LoadingView(comment: 'loading subjects...');
+          // }
           if (state is SubjectsError) {
             return _ErrorView(message: state.message);
           }

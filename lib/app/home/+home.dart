@@ -54,7 +54,7 @@ class _DashboardView extends StatelessWidget {
     return BlocBuilder<DashboardBloc, DashboardState>(
       builder: (context, state) {
         if (state is DashboardLoading) {
-          return LoadingView(comment: "loading home");
+          return LoadingView(comment: "loading details");
         }
         return Scaffold(
           body: RefreshIndicator(

@@ -122,6 +122,7 @@ class SubjectsStatsBanner extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           // Progress bar
+          if(subjects.isNotEmpty)
           _OverallProgressBar(subjects: subjects),
         ],
       ),

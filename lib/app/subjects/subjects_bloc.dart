@@ -7,7 +7,17 @@ part 'subjects_event.dart';
 part 'subjects_state.dart';
 
 class SubjectsBloc extends Bloc<SubjectsEvent, SubjectsState> {
-  SubjectsBloc() : super(const SubjectsInitial()) {
+  SubjectsBloc()
+    : super(
+        const SubjectsLoaded(
+          allSubjects: [],
+          filteredSubjects: [],
+          activeFilter: 'All',
+          searchQuery: '',
+          viewMode: SubjectsViewMode.grid,
+          favorites: {},
+        ),
+      ) {
     on<SubjectsLoadEvent>(_onLoad);
     on<SubjectsFilterChangedEvent>(_onFilterChanged);
     on<SubjectsSearchChangedEvent>(_onSearchChanged);
@@ -19,20 +29,17 @@ class SubjectsBloc extends Bloc<SubjectsEvent, SubjectsState> {
     SubjectsLoadEvent event,
     Emitter<SubjectsState> emit,
   ) async {
-    emit(const SubjectsLoading());
-    await Future.delayed(Duration(milliseconds: 2000), () {
-      final subjects = DummyData.subjects;
-      emit(
-        SubjectsLoaded(
-          allSubjects: subjects,
-          filteredSubjects: subjects,
-          activeFilter: 'All',
-          searchQuery: '',
-          viewMode: SubjectsViewMode.grid,
-          favorites: {},
-        ),
-      );
-    });
+    final subjects = DummyData.subjects;
+    emit(
+      SubjectsLoaded(
+        allSubjects: subjects,
+        filteredSubjects: subjects,
+        activeFilter: 'All',
+        searchQuery: '',
+        viewMode: SubjectsViewMode.grid,
+        favorites: {},
+      ),
+    );
   }
 
   void _onFilterChanged(

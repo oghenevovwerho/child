@@ -132,7 +132,14 @@ class GradesState extends Equatable {
 // ─────────────────────────────────────────────
 
 class GradesBloc extends Bloc<GradesEvent, GradesState> {
-  GradesBloc() : super(const GradesState()) {
+  GradesBloc()
+    : super(
+        GradesState(
+          status: GradesStatus.success,
+          summary: GradesDummyData.summary,
+          subjects: GradesDummyData.subjects,
+        ),
+      ) {
     on<GradesLoadRequested>(_onLoad);
     on<GradesSubjectSelected>(_onSubjectSelected);
     on<GradesSortChanged>(_onSortChanged);
@@ -142,21 +149,19 @@ class GradesBloc extends Bloc<GradesEvent, GradesState> {
 
   void _onLoad(GradesLoadRequested event, Emitter<GradesState> emit) async {
     emit(state.copyWith(status: GradesStatus.loading));
-    await Future.delayed(Duration(milliseconds: 2000), () {
-      final subjects = GradesDummyData.subjects;
-      emit(
-        state.copyWith(
-          status: GradesStatus.success,
-          summary: GradesDummyData.summary,
-          subjects: subjects,
-          filteredSubjects: _applyFilterAndSort(
-            subjects,
-            state.filterMode,
-            state.sortMode,
-          ),
+    final subjects = GradesDummyData.subjects;
+    emit(
+      state.copyWith(
+        status: GradesStatus.success,
+        summary: GradesDummyData.summary,
+        subjects: subjects,
+        filteredSubjects: _applyFilterAndSort(
+          subjects,
+          state.filterMode,
+          state.sortMode,
         ),
-      );
-    });
+      ),
+    );
   }
 
   void _onSubjectSelected(
